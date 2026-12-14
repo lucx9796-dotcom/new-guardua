@@ -1,0 +1,17 @@
+name: RecomecoEclipse
+version: '${project.version}'
+main: com.recomeco.eclipse.RecomecoEclipse
+api-version: '26.3'
+description: Plugin Recomeço Eclipse
+softdepend: [LibsDisguises]
+commands:
+  eclipse:
+    description: Comando principal do Recomeço Eclipse
+    usage: /eclipse <gui|reload|resetcoracoes>
+permissions:
+  eclipse.gui:
+    description: Permite abrir o menu
+    default: true
+  eclipse.admin:
+    description: Permite recarregar o plugin
+    default: op

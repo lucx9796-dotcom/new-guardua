@@ -1,0 +1,447 @@
+# ===== Recomeço Eclipse =====
+mensagens:
+  sem-permissao: "&cVocê não tem permissão."
+  so-jogador: "&cApenas jogadores podem usar este comando."
+  uso: "&eUse: /eclipse <gui|reload|resetcoracoes>"
+  jogador-offline: "&cJogador não encontrado."
+  coracoes-resetados: "&aCorações de &f%alvo% &aresetados."
+  recarregado: "&aConfiguração recarregada!"
+
+# ===== Menu principal (/eclipse gui) =====
+gui:
+  titulo: "&8&lRecomeço &5&lEclipse"
+  linhas: 4            # 1 a 6
+  preencher:           # decoração de fundo (material: AIR desativa)
+    material: BLACK_STAINED_GLASS_PANE
+    nome: " "
+
+  itens:
+    # ITEM 1 — Escudo do Impostor (clicar entrega o escudo ao jogador)
+    escudo_impostor:
+      slot: 10
+      especial: escudo_impostor   # usa o nome e a lore do escudo (seção abaixo)
+      fechar: false
+      acoes:
+        - "[dar] escudo_impostor"
+        - "[mensagem] &cVocê recebeu o &lEscudo do Impostor&c!"
+
+    # ITEM 2 — Bússola do Espião (clicar entrega a bússola ao jogador)
+    bussola_espiao:
+      slot: 12
+      especial: bussola_espiao    # usa o nome e a lore da bússola (seção abaixo)
+      fechar: false
+      acoes:
+        - "[dar] bussola_espiao"
+        - "[mensagem] &#8c88a0Você recebeu a &nBússola do Espião&#8c88a0!"
+
+    # ITEM 3 — Capacete do Invasor
+    capacete_invasor:
+      slot: 14
+      especial: capacete_invasor
+      fechar: false
+      acoes:
+        - "[dar] capacete_invasor"
+        - "[mensagem] &#4af8c7Você recebeu o &nCapacete do Invasor&#4af8c7!"
+
+    # ITEM 4 — Bolsa do Ladrão
+    bolsa_ladrao:
+      slot: 16
+      especial: bolsa_ladrao
+      fechar: false
+      acoes:
+        - "[dar] bolsa_ladrao"
+        - "[mensagem] &#f4bc28Você recebeu a &nBolsa do Ladrão&#f4bc28!"
+
+    # ITEM 5 — Machado do Caçador
+    machado_cacador:
+      slot: 19
+      especial: machado_cacador
+      fechar: false
+      acoes:
+        - "[dar] machado_cacador"
+        - "[mensagem] &eVocê recebeu o &nMachado do Caçador&e!"
+
+    # ITEM 6 — Espada do Assassino
+    espada_assassino:
+      slot: 21
+      especial: espada_assassino
+      fechar: false
+      acoes:
+        - "[dar] espada_assassino"
+        - "[mensagem] &cVocê recebeu a &nEspada do Assassino&c!"
+
+    # ITEM 7 — Picareta do Hacker
+    picareta_hacker:
+      slot: 23
+      especial: picareta_hacker
+      fechar: false
+      acoes:
+        - "[dar] picareta_hacker"
+        - "[mensagem] &aVocê recebeu a &nPicareta do Hacker&a!"
+
+    # ITEM 8 — Chifre do Gado
+    chifre_gado:
+      slot: 25
+      especial: chifre_gado
+      fechar: false
+      acoes:
+        - "[dar] chifre_gado"
+        - "[mensagem] &9Você recebeu o &nChifre do Gado&9!"
+
+    # ITEM 9 — Tridente do Trovão
+    tridente_trovao:
+      slot: 31
+      especial: tridente_trovao
+      fechar: false
+      acoes:
+        - "[dar] tridente_trovao"
+        - "[mensagem] &bVocê recebeu o &nTridente do Trovão&b!"
+
+# ===== Escudo do Impostor =====
+escudo-impostor:
+  nome: "&c&lEscudo do Impostor"
+  lore:
+    - ""
+    - "&c&lHABILIDADES"
+    - "&cDefesa Explosiva &c- &fAo defender causa uma explosão &c&lSHIFT + DIR."
+    - "&cEntidade Secreta &c- &fAbra um menu e escolha um dos 3 para morfar &c&lSHIFT + ESQ."
+    - "&cDestransformar &c- &fDestransforma de mob ou jogador &c&lBOTÃO DIR."
+    - ""
+    - "&c&lMODIFICAÇÕES"
+    - "&cMorfagem ❚ Ao mirar em um jogador e apertar ESQ, você morfa nele"
+    - ""
+    - "&c&lINQUEBRÁVEL"
+
+  # Defesa Explosiva
+  explosao:
+    cooldown: 5     # segundos
+    raio: 4         # blocos
+    dano: 8         # 8 = 4 corações
+    forca: 1.2      # empurrão
+
+  # Entidade Secreta (menu com 3 mobs) — "disguise" é o nome do disfarce no LibsDisguises
+  menu-titulo: "&4&lEntidade Secreta"
+  entidades:
+    creeper:
+      slot: 11
+      material: CREEPER_HEAD
+      nome: "&aCreeper"
+      lore:
+        - "&7Clique para morfar!"
+      disguise: creeper
+    zombie:
+      slot: 13
+      material: ZOMBIE_HEAD
+      nome: "&2Zumbi"
+      lore:
+        - "&7Clique para morfar!"
+      disguise: zombie
+    enderman:
+      slot: 15
+      material: ENDER_PEARL
+      nome: "&5Enderman"
+      lore:
+        - "&7Clique para morfar!"
+      disguise: enderman
+
+  # Comandos do LibsDisguises (executados pelo console)
+  comando-morfar-mob: "disguiseplayer %player% %disguise%"
+  comando-morfar-jogador: "disguiseplayer %player% player %target%"
+  comando-destransformar: "undisguiseplayer %player%"
+
+  mensagens:
+    morfou-mob: "&cVocê morfou!"
+    morfou-jogador: "&cVocê morfou em &f%alvo%&c!"
+    destransformou: "&7Você voltou à sua forma normal."
+    sem-libsdisguises: "&cO plugin LibsDisguises não está instalado no servidor."
+
+# ===== Bússola do Espião =====
+# Cor das habilidades/títulos: #444146
+bussola-espiao:
+  nome: "&#444146&nBússola do Espião"
+  lore:
+    - ""
+    - "&#444146&lENCANTAMENTOS"
+    - "&fKnockback ❚ 3"
+    - ""
+    - "&#444146&lHABILIDADES"
+    - "&#444146Bomba de Fumaça - &fLança uma bomba que cega todos ao redor. &#444146&lSHIFT + ESQ."
+    - "&#444146Levitação - &fLevanta todos ao redor por 8 segundos. &#444146&lBOTÃO ESQ."
+    - "&#444146Menu do Espião - &fAbre um menu para rastrear os outros. &#444146&lSHIFT + DIR."
+    - "&#444146Invisibilidade - &fDá uma invisibilidade por 20 segundos. &#444146&lBOTÃO DIR."
+    - "&#444146Limpar Track - &fLimpa o alvo da bússola. &#444146&lSHIFT"
+    - ""
+    - "&#444146&lINQUEBRÁVEL"
+
+  bomba:
+    cooldown: 10     # segundos
+    raio: 6          # blocos
+    cegueira: 8      # segundos de cegueira
+  levitacao:
+    cooldown: 15
+    raio: 6
+    duracao: 8       # segundos
+  invisibilidade:
+    cooldown: 30
+    duracao: 20      # segundos
+    nivel: 5         # Invisibility V
+
+  menu-titulo: "&#444146&lMenu do Espião"
+  menu-item-nome: "&f%jogador%"
+  menu-item-lore:
+    - "&7Clique para rastrear este jogador"
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    rastreando: "&7Rastreando &f%alvo%&7. Toque em SHIFT para limpar."
+    track-limpo: "&7Alvo da bússola limpo."
+    invisivel: "&7Você está invisível."
+
+# ===== Capacete do Invasor =====
+# Cor: #4af8c7 — as habilidades funcionam com o capacete NA CABEÇA
+capacete-invasor:
+  nome: "&#4af8c7&nCapacete do Invasor"
+  lore:
+    - ""
+    - "&#4af8c7&lENCANTAMENTOS"
+    - "&fProteção &#4af8c7&l❚ 10"
+    - ""
+    - "&#4af8c7&lHABILIDADES"
+    - "&#4af8c7Barreira - &fCrie uma barreira protetiva &#4af8c7&lSHIFT + DIR."
+    - "&#4af8c7Dash Mortal - &fDê um Dash que causa dano ao alvo &#4af8c7&lSHIFT + ESQ."
+    - "&#4af8c7Disfarce - &fSe torne um invasor &#4af8c7&lBOTÃO DIR."
+    - ""
+    - "&#4af8c7&lINQUEBRÁVEL"
+
+  exige-mao-vazia: true   # só ativa com a mão principal vazia (evita conflito com outros itens)
+
+  barreira:
+    cooldown: 20
+    duracao: 8              # segundos
+    raio: 3
+    material: LIGHT_BLUE_STAINED_GLASS
+  dash:
+    cooldown: 8
+    velocidade: 1.8
+    dano: 10                # 10 = 5 corações
+    duracao: 8              # ticks de dash
+  disfarce:
+    cooldown: 1
+
+  # Comandos do LibsDisguises. Troque "pillager" pelo mob que representa o "invasor"
+  comando-disfarce: "disguiseplayer %player% pillager"
+  comando-desfazer: "undisguiseplayer %player%"
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    disfarce-ativo: "&#4af8c7Você se tornou um invasor."
+    disfarce-desfeito: "&7Você voltou à sua forma normal."
+    sem-libsdisguises: "&cO plugin LibsDisguises não está instalado no servidor."
+
+# ===== Bolsa do Ladrão =====
+# Cor: #f4bc28
+bolsa-ladrao:
+  nome: "&#f4bc28&nBolsa do Ladrão"
+  lore:
+    - ""
+    - "&#f4bc28&lHABILIDADES"
+    - "&#f4bc28Mão de Roubo - &fAbre o inventário de um player por 10seg &#f4bc28&lSHIFT + ESQ. + MIRA (PLAYER)"
+    - "&#f4bc28Imortalidade - &fDeixa o player imortal por 10seg &#f4bc28&lSHIFT + DIR."
+    - ""
+    - "&#f4bc28&lMODIFICAÇÕES"
+    - "&#f4bc28KeepInventory &#f4bc28&l❚ &fNão some ao morrer"
+    - ""
+    - "&#f4bc28&lINQUEBRÁVEL"
+
+  roubo:
+    cooldown: 30
+    duracao: 10         # segundos com o inventário aberto
+    alcance: 15         # blocos de distância para mirar
+    avisar-alvo: true
+  imortalidade:
+    cooldown: 40
+    duracao: 10
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    roubando: "&#f4bc28Você abriu o inventário de &f%alvo%&#f4bc28!"
+    alvo-avisado: "&cAlguém está mexendo no seu inventário!"
+    roubo-fim: "&7O tempo de roubo acabou."
+    imortal: "&#f4bc28Você está imortal!"
+    imortal-fim: "&7A imortalidade acabou."
+
+# ===== Machado do Caçador =====
+# Cor: &e (amarelo) — Material: GOLDEN_AXE, Sharpness 5 (real, escondido)
+machado-cacador:
+  nome: "&e&nMachado do Caçador"
+  lore:
+    - ""
+    - "&e&lENCANTAMENTOS"
+    - "&fSharpness &e&l❚ 5"
+    - ""
+    - "&e&lHABILIDADES"
+    - "&eRugido - &fConcede SPEED 2 e FORÇA 1 &e&lSHIFT + DIR."
+    - "&eDardo - &fSolta uma flecha tranquilizante no alvo. &e&lBOTÃO ESQ."
+    - "&eCortes Profundos - &fComeça a cortar o alvo. &e&lSHIFT + ESQ."
+    - ""
+    - "&e&lINQUEBRÁVEL"
+
+  rugido:
+    cooldown: 30
+    duracao: 10          # segundos
+    nivel-velocidade: 1  # 1 = Speed II (0 = Speed I)
+    nivel-forca: 0       # 0 = Força I
+  dardo:
+    cooldown: 6
+    velocidade: 3.0
+    dano: 1              # dano do dardo (1 = meio coração)
+    duracao: 8           # segundos do efeito tranquilizante
+    nivel-lentidao: 2    # 2 = Lentidão III
+    nivel-fraqueza: 0    # 0 = Fraqueza I
+  cortes:
+    cooldown: 20
+    alcance: 6           # blocos para mirar com SHIFT + ESQ.
+    duracao: 8           # segundos (1 corte por segundo)
+    dano: 2              # por corte (2 = 1 coração)
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    rugido: "&eVocê soltou um rugido!"
+    cortando: "&eVocê abriu cortes profundos no alvo!"
+    sangrando: "&cVocê está sangrando!"
+    tranquilizado: "&7Você foi atingido por um dardo tranquilizante!"
+
+# ===== Espada do Assassino =====
+# Cor: &c (vermelho) — Material: IRON_SWORD, Sharpness 10 (real, escondido)
+espada-assassino:
+  nome: "&c&nEspada do Assassino"
+  lore:
+    - ""
+    - "&c&lENCANTAMENTOS"
+    - "&fSharpness &c&l❚ 10"
+    - ""
+    - "&c&lHABILIDADES"
+    - "&cChamas - &fRajada de Fogo. &c&lSHIFT + DIR."
+    - ""
+    - "&c&lMODIFICAÇÕES"
+    - "&cRoubo de Vida &c&l❚ &fAo matar um player, ele perde 1 coração e você ganha 1"
+    - ""
+    - "&c&lINQUEBRÁVEL"
+
+  chamas:
+    cooldown: 15
+    alcance: 8       # blocos
+    dano: 6          # 6 = 3 corações
+    fogo: 5          # segundos pegando fogo
+
+  roubo-vida:
+    minimo-coracoes: 1    # a vítima nunca fica com menos que isso
+    maximo-coracoes: 0    # limite de corações do assassino (0 = sem limite)
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    roubou: "&cVocê roubou um coração de &f%alvo%&c!"
+    perdeu: "&cO assassino &f%assassino% &croubou um dos seus corações!"
+    vitima-no-minimo: "&7&f%alvo% &7já está com o mínimo de corações."
+    assassino-no-maximo: "&7Você já atingiu o limite de corações."
+
+# ===== Picareta do Hacker =====
+# Cor: &a (verde) — Material: NETHERITE_PICKAXE, Efficiency 8 (real, escondido)
+picareta-hacker:
+  nome: "&a&nPicareta do Hacker"
+  lore:
+    - ""
+    - "&a&lENCANTAMENTOS"
+    - "&fEfficiency &a&l❚ 8"
+    - "&fHaste &a&l❚ 2"
+    - ""
+    - "&a&lHABILIDADES"
+    - "&aAprisionamento - &fAprisiona todos os jogadores em um raio de 8 blocos &a&lSHIFT + DIR."
+    - "&aTroca-Troca - &fTroca de lugar com o alvo &a&lBOTÃO DIR."
+    - ""
+    - "&a&lINQUEBRÁVEL"
+
+  haste:
+    nivel: 1         # 1 = Haste II (enquanto segura a picareta)
+  aprisionamento:
+    cooldown: 40
+    raio: 8
+    duracao: 8       # segundos até a gaiola sumir
+    material: IRON_BARS
+  troca:
+    cooldown: 10
+    alcance: 30
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    sem-alvos: "&7Nenhum jogador no raio."
+    aprisionou: "&aVocê aprisionou &f%quantidade% &ajogador(es)!"
+    aprisionado: "&cVocê foi aprisionado!"
+
+# ===== Chifre do Gado =====
+# Cor: &9 (azul) — Material: GOAT_HORN (instrumento Ponder)
+chifre-gado:
+  nome: "&9&nChifre do Gado"
+  lore:
+    - ""
+    - "&9&lHABILIDADES"
+    - "&9Visão Sônica - &fTodos os jogadores no raio de 10 blocos ficam visíveis &9&lSHIFT + DIR."
+    - "&9Rajada Sônica - &fDá o Boom do Warden no alvo &9&lSHIFT + ESQ."
+    - "&9Caçada - &fFica cego, porém forte e escuta os players em um raio de 20 blocos &9&lBOTÃO DIR."
+    - ""
+    - "&9&lINQUEBRÁVEL"
+
+  visao-sonica:
+    cooldown: 30
+    raio: 10
+    duracao: 8                      # segundos brilhando
+    expansao-ticks: 20              # em quantos ticks a esfera chega ao raio máximo (20 = 1s)
+    remover-invisibilidade: false   # true = também tira a invisibilidade de quem for atingido
+  rajada-sonica:
+    cooldown: 15
+    alcance: 20
+    dano: 10                        # 10 = 5 corações (ignora armadura, como o Warden)
+    forca: 2.0                      # empurrão
+  cacada:
+    cooldown: 45
+    duracao: 10                     # segundos cego e forte
+    raio: 20
+    nivel-forca: 1                  # 1 = Força II
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    visao: "&9Você revelou &f%quantidade% &9jogador(es)!"
+    sem-alvo: "&7Nenhum alvo na mira."
+    cacada: "&9Você está caçando... escute com atenção."
+
+# ===== Tridente do Trovão =====
+# Cor: &b (ciano) — Material: TRIDENT, Loyalty 10 + Sharpness 5 (reais, escondidos)
+tridente-trovao:
+  nome: "&b&nTridente do Trovão"
+  lore:
+    - ""
+    - "&b&lENCANTAMENTOS"
+    - "&fLoyalty &b&l❚ 10"
+    - "&fSharpness &b&l❚ 5"
+    - ""
+    - "&b&lHABILIDADES"
+    - "&bInvocação de Raios - &fInvoca um relâmpago no ponto de impacto, com dano elétrico em área &b&lARREMESSAR / GOLPEAR / SHIFT + DIR."
+    - ""
+    - "&b&lINQUEBRÁVEL"
+
+  # Dano elétrico em área (o relâmpago é só efeito: sem fogo, sem tempestade, sem destruir nada)
+  raio: 4            # blocos ao redor do ponto de impacto
+  dano: 8            # 8 = 4 corações (não atinge quem invocou)
+
+  # Cooldown de cada forma de invocar (segundos; 0 = sem cooldown)
+  arremesso:
+    cooldown: 3      # tridente arremessado bate em alvo ou bloco
+  golpe:
+    cooldown: 3      # acertar um alvo com o tridente na mão
+  ativacao:
+    cooldown: 5      # SHIFT + DIR mirando em alvo ou bloco (não arremessa o tridente)
+    alcance: 40      # blocos
+
+  mensagens:
+    cooldown: "&cAguarde &f%tempo%s &cpara usar novamente."
+    sem-alvo: "&7Nenhum alvo ou bloco na mira."
